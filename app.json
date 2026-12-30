@@ -37,7 +37,8 @@
         "expo-image-picker",
         {
           "photosPermission": "Given lets you attach photos of receipts and donated items from your library to a donation.",
-          "cameraPermission": "Given uses the camera to photograph receipts and donated items for your records."
+          "cameraPermission": "Given uses the camera to photograph receipts and donated items for your records.",
+          "microphonePermission": false
         }
       ]
     ],
