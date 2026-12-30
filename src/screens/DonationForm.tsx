@@ -310,7 +310,7 @@ export default function DonationFormModal({ visible, donationId, onClose }: Prop
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={cancel}>
-      <KeyboardAvoidingView style={{ flex: 1, backgroundColor: theme.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView enabled={Platform.OS !== 'ios'} style={{ flex: 1, backgroundColor: theme.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <View style={[styles.header, { borderBottomColor: theme.border }]}>
           <Pressable onPress={cancel} hitSlop={10}>
             <Text style={[styles.headerBtn, { color: theme.textSecondary }]}>Cancel</Text>
@@ -321,7 +321,7 @@ export default function DonationFormModal({ visible, donationId, onClose }: Prop
           </Pressable>
         </View>
 
-        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+        <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
           <View style={styles.kindRow}>
             {KINDS.map((k) => {
               const active = kind === k.key;
@@ -426,6 +426,7 @@ export default function DonationFormModal({ visible, donationId, onClose }: Prop
               placeholder={kind === 'cash' ? 'Annual fund, gala ticket (deductible part)' : kind === 'goods' ? '2 bags of clothes, coffee table, 12 books' : 'Food bank deliveries'}
               placeholderTextColor={theme.textFaint}
               multiline
+              scrollEnabled={false}
             />
           </Card>
 
@@ -507,6 +508,7 @@ export default function DonationFormModal({ visible, donationId, onClose }: Prop
               placeholder="Check #1042, receipt in email, drop-off at the 86th St location…"
               placeholderTextColor={theme.textFaint}
               multiline
+              scrollEnabled={false}
             />
           </Card>
 
