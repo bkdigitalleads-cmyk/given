@@ -69,7 +69,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     (async () => {
       try {
         const raw = await AsyncStorage.getItem(SETTINGS_KEY);
-        if (raw) setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(raw) });
+        // A past tax year picked for a look back is not carried into the next launch:
+        // every launch opens on the current year, so new gifts are not dated into last year.
+        if (raw) setSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(raw), activeYear: 0 });
       } catch {
         // corrupted settings -> defaults
       }

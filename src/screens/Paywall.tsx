@@ -156,7 +156,8 @@ export default function PaywallModal({ privacyUrl }: { privacyUrl: string }) {
             Every gift, ready{'\n'}for tax time
           </Text>
           <Text style={[styles.subtitle, { color: theme.textSecondary }]}>
-            Start with {weeklyTrial ?? '3 days free'}. Log cash, goods, and miles as you give, then hand your preparer one clean year-end summary.
+            {weeklyTrial ? `Start with ${weeklyTrial}. ` : ''}
+            Log cash, goods, and miles as you give, then hand your preparer one clean year-end summary.
           </Text>
 
           <View style={styles.features}>
